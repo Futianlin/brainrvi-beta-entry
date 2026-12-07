@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>BrainRVI · Beta</title>
+  <style>
+    :root{font:16px/1.65 system-ui,sans-serif;color:#10234a;background:#f5f7fc}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
+    main{width:min(100%,580px);background:#fff;border:1px solid #dce4f4;border-radius:22px;padding:40px;box-shadow:0 20px 70px #11285c0a}
+    .brand{font-size:30px;font-weight:800;letter-spacing:-1px;color:#0b1a50}.brand span{color:#1745ce}
+    .eyebrow{font-size:12px;letter-spacing:2px;color:#627896;margin-top:3px}h1{font-size:24px;margin:32px 0 12px}
+    p{color:#5d718d;margin:12px 0}.status{display:flex;gap:14px;align-items:center;margin:24px 0}
+    .spinner{flex:none;width:24px;height:24px;border:3px solid #e0e7f8;border-top-color:#1945c9;border-radius:50%;animation:spin 1s linear infinite}
+    .spinner[hidden]{display:none}@keyframes spin{to{transform:rotate(360deg)}}
+    button,.button{font:inherit;display:inline-block;border:0;border-radius:10px;padding:11px 20px;background:#1744cb;color:white;text-decoration:none;cursor:pointer;margin:8px 8px 8px 0}
+    button.secondary{background:#edf2fc;color:#163d9e}a[hidden]{display:none}.note{font-size:13px;border-top:1px solid #e6ecf6;padding-top:20px;margin-top:24px}
+    @media(prefers-reduced-motion:reduce){.spinner{animation:none}}@media(max-width:500px){main{padding:26px}}
+  </style>
+  <script src="entry.js" defer></script>
+</head>
+<body><main>
+  <div class="brand">Brain<span>RVI</span></div><div class="eyebrow">SKILLOS · PUBLIC BETA</div>
+  <h1>连接 BrainRVI</h1>
+  <div class="status" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><span id="message">正在查找可用的工作台…</span></div>
+  <p id="detail">服务恢复后，这个固定入口会连接到最新的 Beta 地址。</p>
+  <a id="open" class="button" hidden>进入 BrainRVI</a><button id="retry" class="secondary" type="button">重新检查</button>
+  <p class="note">工作台运行在 BrainRVI 主机上。主机重启或网络恢复时，请稍候再试。若运行地址发生变化，需要重新登录；账号与历史数据保留在主机。</p>
+  <noscript><p>请启用 JavaScript 后检查当前入口，或向管理员获取最新 Beta 地址。</p></noscript>
+</main></body></html>
