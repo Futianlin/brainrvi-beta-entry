@@ -3,6 +3,8 @@
   const rawStatus = 'https://raw.githubusercontent.com/Futianlin/brainrvi-beta-entry/site/status.json';
   let generation = 0;
   let redirectTimer;
+  let retryTimer;
+  let retries = 0;
   function target(value) {
     if (!value || value.schema !== 'brainrvi.public-entry.v1' || value.state !== 'READY') return null;
     try {
@@ -21,6 +23,8 @@
   async function check() {
     const mine = ++generation;
     clearTimeout(redirectTimer);
+    clearTimeout(retryTimer);
+    let waiting = false;
     open.hidden = true;
     open.removeAttribute('href');
     spinner.hidden = false;
@@ -33,7 +37,9 @@
       const url = target(value);
       if (!url) {
         message.textContent = '服务正在恢复';
-        detail.textContent = '主机或网络正在恢复。请稍后点击“重新检查”；这不会启动任务或调用模型。';
+        detail.textContent = '主机或网络正在恢复，入口会自动重新检查；这不会启动任务或调用模型。';
+        if (retries++ < 12) { waiting = true; retryTimer = setTimeout(check, 15000); }
+        else detail.textContent = '恢复时间较长，请稍后点击“重新检查”。这不会启动任务或调用模型。';
         return;
       }
       open.href = url;
@@ -47,9 +53,9 @@
       if (mine !== generation) return;
       message.textContent = '暂时无法取得入口';
       detail.textContent = '请检查网络后重试。正在运行的任务与账号数据由 BrainRVI 主机保存。';
-    } finally { if (mine === generation) spinner.hidden = true; }
+    } finally { if (mine === generation) spinner.hidden = !waiting; }
   }
-  document.getElementById('retry').addEventListener('click', check);
-  addEventListener('pagehide', () => { generation++; clearTimeout(redirectTimer); });
+  document.getElementById('retry').addEventListener('click', () => { retries = 0; check(); });
+  addEventListener('pagehide', () => { generation++; clearTimeout(redirectTimer); clearTimeout(retryTimer); });
   check();
 }());
